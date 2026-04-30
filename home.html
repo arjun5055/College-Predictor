@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | College Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <h2>College Predictor</h2>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </nav>
+
+  <div class="home-container">
+    <h2>Welcome, <span id="username"></span> 👋</h2>
+    <p>Select your exam to continue</p>
+
+    <div class="exam-grid">
+
+      <div class="exam-card" onclick="goToPredictor('jee')">
+        <h3>JEE Main</h3>
+        <p>Engineering Admissions</p>
+      </div>
+
+      <div class="exam-card" onclick="goToPredictor('cet')">
+        <h3>MHT-CET</h3>
+        <p>Engineering & Pharmacy</p>
+      </div>
+
+      <div class="exam-card" onclick="goToPredictor('neet')">
+        <h3>NEET</h3>
+        <p>Medical & Dental</p>
+      </div>
+
+      <div class="exam-card" onclick="goToPredictor('pharm')">
+        <h3>Pharmacy</h3>
+        <p>Degree & Diploma</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Load username
+    let user = JSON.parse(localStorage.getItem("user"));
+    if (!user) window.location.href = "login.html";
+
+    document.getElementById("username").innerText = user.name;
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+
+    function goToPredictor(exam) {
+      window.location.href = "predictor.html?exam=" + exam;
+    }
+  </script>
+
+</body>
+</html>

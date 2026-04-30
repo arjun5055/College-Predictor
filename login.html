@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | College Predictor</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, rgb(4, 210, 229));
+      color: #333;
+    }
+
+    .auth-container {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .auth-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .auth-container h2 {
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .auth-container input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .auth-container input:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+
+    .auth-container .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2575fc;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .auth-container .btn:hover {
+      background-color: #6a11cb;
+    }
+
+    .auth-container p {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .auth-container p a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .auth-container p a:hover {
+      color: #6a11cb;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: red;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Login</h2> 
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p>Don't have an account?
+      <a href="signup.html">Create Account</a>
+    </p>
+
+    <p id="loginMsg" class="msg"></p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let email = document.getElementById("loginEmail").value;
+      let password = document.getElementById("loginPassword").value;
+
+      let storedUser = JSON.parse(localStorage.getItem("user"));
+
+      if (!storedUser) {
+        document.getElementById("loginMsg").innerText = "No user found! Please create an account.";
+        return;
+      }
+
+      if (storedUser.email === email && storedUser.password === password) {
+        document.getElementById("loginMsg").style.color = "green";
+        document.getElementById("loginMsg").innerText = "Login successful!";
+        setTimeout(() => window.location.href = "home.html", 1000);
+      } else {
+        document.getElementById("loginMsg").style.color = "red";
+        document.getElementById("loginMsg").innerText = "Invalid email or password.";
+      }
+    });
+  </script>
+
+</body>
+</html>

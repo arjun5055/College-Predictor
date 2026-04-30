@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced College Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- TOP NAVBAR -->
+  <nav class="navbar">
+    <h2>College Predictor</h2>
+    <button onclick="goToHome()" class="logout-btn">Home</button>
+  </nav>
+
+  <!-- MAIN FORM CONTAINER -->
+  <div class="predictor-container">
+    <h2 id="examTitle" class="title">College Predictor</h2>
+
+    <!-- STUDENT DETAILS SECTION -->
+    <div class="section-box">
+      <h3>Student Information</h3>
+
+      <div class="two-col">
+        <div class="input-box">
+          <label>Full Name</label>
+          <input type="text" id="studentName" placeholder="Enter your name" />
+        </div>
+
+        <div class="input-box">
+          <label>Email</label>
+          <input type="email" id="studentEmail" placeholder="Enter email" />
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM DETAILS SECTION -->
+    <div class="section-box">
+      <h3>Exam Details</h3>
+
+      <div class="two-col">
+        <div class="input-box">
+          <label>Select Exam</label>
+          <select id="examSelect">
+            <!-- options populated by app.js -->
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>Enter Percentile / Score</label>
+          <input type="number" id="scoreInput" placeholder="e.g., 92.5" required />
+        </div>
+      </div>
+      <p class="small-note">Tip: You can choose an exam here or come from the Home page (we'll respect the URL exam if present).</p>
+    </div>
+
+    <!-- COURSE PREFERENCES -->
+    <div class="section-box">
+      <h3>Course Preferences</h3>
+
+      <div class="two-col">
+        <div class="input-box">
+          <label>Select Branch</label>
+          <select id="branchSelect">
+            <option value="">-- Select Branch --</option>
+            <option value="cse">Computer Science</option>
+            <option value="it">Information Technology</option>
+            <option value="ece">Electronics & Communication</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="civil">Civil</option>
+            <option value="aids">AI & DS</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>College Type</label>
+          <select id="collegeType">
+            <option value="">-- Select Type --</option>
+            <option value="government">Government</option>
+            <option value="private">Private</option>
+            <option value="semi-govt">Semi Government</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH BUTTON -->
+    <button class="btn" onclick="searchColleges()">Search Colleges</button>
+
+    <!-- RESULTS -->
+    <h3>Results:</h3>
+    <div id="result" class="result-box"></div>
+  </div>
+
+  <!-- DETAILS MODAL -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="collegeName"></h2>
+      <p id="collegeDetails"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // tiny helper for home button (keeps user logged in)
+    function goToHome() {
+      window.location.href = "home.html";
+    }
+  </script>
+</body>
+</html>
